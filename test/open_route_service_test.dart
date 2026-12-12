@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
@@ -126,6 +127,19 @@ class _LiveClient extends http.BaseClient {
     final http.StreamedResponse response = await _client.send(request);
     printOnFailure(
         '${request.method} ${request.url.path}: HTTP ${response.statusCode}');
+    if (response.statusCode >= 400 &&
+        request.url.path.endsWith('/wheelchair')) {
+      final String body = await response.stream.bytesToString();
+      final Object? data = jsonDecode(body);
+      if (data case {'error': {'code': int code, 'message': String message}}) {
+        final String safe = message
+            .replaceAll(Platform.environment['ORS_API_KEY']!, '[redacted]')
+            .replaceAll(RegExp(r'[a-zA-Z0-9_+=-]{20,}'), '[redacted]');
+        printOnFailure('Wheelchair error $code: $safe');
+      }
+      return http.StreamedResponse(
+          Stream<List<int>>.value(utf8.encode(body)), response.statusCode);
+    }
     return response;
   }
 
