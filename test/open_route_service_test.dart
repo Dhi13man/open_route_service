@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:http/http.dart' as http;
 import 'package:test/test.dart';
 
 import 'miscellaneous/geojson_tests.dart';
@@ -40,7 +41,9 @@ Future<void> main() async {
   const String serializedVehicles =
       ' [{"id":1,"profile":"driving-car","start":[2.35044,48.71764],"end":[2.35044,48.71764],"capacity":[4],"skills":[1,14],"time_window":[28800,43200]},{"id":2,"profile":"driving-car","start":[2.35044,48.71764],"end":[2.35044,48.71764],"capacity":[4],"skills":[2,14],"time_window":[28800,43200]}]';
 
-  final OpenRouteService service = OpenRouteService(apiKey: apiKey);
+  final OpenRouteService service =
+      OpenRouteService(apiKey: apiKey, client: _LiveClient());
+  tearDownAll(service.close);
 
   // Begin tests!
   group('Initial test', () {
@@ -113,4 +116,19 @@ Future<void> main() async {
   );
 
   group('GeoJSON Compatibility Tests', () => geoJsonTests());
+}
+
+class _LiveClient extends http.BaseClient {
+  final http.Client _client = http.Client();
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    final http.StreamedResponse response = await _client.send(request);
+    printOnFailure(
+        '${request.method} ${request.url.path}: HTTP ${response.statusCode}');
+    return response;
+  }
+
+  @override
+  void close() => _client.close();
 }
