@@ -40,12 +40,13 @@ part 'package:open_route_service/src/services/pois.dart';
 /// - POIs: [ORSPois]
 ///
 /// The API documentation can be found here:
-/// https://openrouteservice.org/dev/#/api-docs
+/// https://playground.heigit.org/#/api-docs
 class OpenRouteService {
   /// Constructor.
   ///
   /// - [apiKey]: API key for authentication.
-  /// - [baseUrl]: Base URL of the endpoints (defaults to [defaultBaseUrl]).
+  /// - [baseUrl]: The HeiGIT origin uses service-specific paths. Custom
+  ///   bases retain the original openrouteservice paths.
   /// - [client]: Optional HTTP client; if not provided, a new instance is created.
   /// - [defaultProfile]: Default routing profile.
   OpenRouteService({
@@ -73,8 +74,15 @@ class OpenRouteService {
   /// The path parameter determines the routing method.
   final ORSProfile _defaultProfile;
 
-  /// The default base URL of all the endpoints, https://api.openrouteservice.org
-  static const String defaultBaseUrl = 'https://api.openrouteservice.org';
+  /// The origin of the hosted HeiGIT APIs.
+  static const String defaultBaseUrl = 'https://api.heigit.org';
+
+  String _endpoint(String proxyPath, {required String hostedPath}) {
+    final String base = Uri.parse(_baseUrl).toString();
+    return base == defaultBaseUrl || base == '$defaultBaseUrl/'
+        ? '$defaultBaseUrl/$hostedPath'
+        : '$_baseUrl/$proxyPath';
+  }
 
   /// Allows closing the HTTP client when done.
   void close() {

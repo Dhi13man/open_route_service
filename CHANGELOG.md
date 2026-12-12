@@ -1,5 +1,10 @@
 # Releases
 
+## [1.2.10] - 12th December, 2026
+
+- Restore all seven API families using HeiGIT's hosted endpoints. Custom proxy
+  URLs keep their existing paths.
+
 ## [1.2.9] - 10th September, 2026
 
 - Ship an Agent Skill under `skills/` so `dart run skills@ get` installs

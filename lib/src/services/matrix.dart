@@ -1,8 +1,8 @@
 part of 'package:open_route_service/src/open_route_service_base.dart';
 
 extension ORSMatrix on OpenRouteService {
-  /// The endpoint of the openrouteservice Matrix API.
-  String get _matrixEndpointURL => '$_baseUrl/v2/matrix';
+  String get _matrixEndpointURL =>
+      _endpoint('v2/matrix', hostedPath: 'openrouteservice/v2/matrix');
 
   /// Returns duration, distance matrix for multiple source, destination points.
   ///
@@ -14,7 +14,7 @@ extension ORSMatrix on OpenRouteService {
   /// locations is paired with each other.
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
-  /// https://openrouteservice.org/dev/#/api-docs/v2/matrix/{profile}/post
+  /// https://playground.heigit.org/#/api-docs/openrouteservice/v2/matrix/%7Bprofile%7D/post
   Future<TimeDistanceMatrix> matrixPost({
     required List<ORSCoordinate> locations,
     List<int>? destinations,

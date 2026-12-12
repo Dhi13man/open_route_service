@@ -1,15 +1,15 @@
 part of 'package:open_route_service/src/open_route_service_base.dart';
 
 extension ORSElevation on OpenRouteService {
-  /// The endpoint of the openrouteservice Elevation API.
-  String get _elevationEndpointURL => '$_baseUrl/elevation';
+  String get _elevationEndpointURL =>
+      _endpoint('elevation', hostedPath: 'openelevationservice/v0');
 
   /// Fetches the [ElevationData] by taking a 2D [geometry] and enriching it
   /// with  elevation from a variety of datasets. Uses the GET method for the
   /// endpoint.
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
-  /// https://openrouteservice.org/dev/#/api-docs/elevation/point/get
+  /// https://playground.heigit.org/#/api-docs/openelevationservice/v0/point/get
   Future<ElevationData> elevationPointGet({
     required ORSCoordinate geometry,
     String formatOut = 'geojson',
@@ -32,7 +32,7 @@ extension ORSElevation on OpenRouteService {
   /// endpoint.
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
-  /// https://openrouteservice.org/dev/#/api-docs/elevation/point/post
+  /// https://playground.heigit.org/#/api-docs/openelevationservice/v0/point/post
   Future<ElevationData> elevationPointPost({
     required ORSCoordinate geometry,
     String formatIn = 'point',
@@ -65,7 +65,7 @@ extension ORSElevation on OpenRouteService {
   /// and enriching them with  elevation from a variety of datasets.
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
-  /// https://openrouteservice.org/dev/#/api-docs/elevation/line/post
+  /// https://playground.heigit.org/#/api-docs/openelevationservice/v0/line/post
   Future<ElevationData> elevationLinePost({
     required Object geometry,
     required String formatIn,

@@ -1,7 +1,8 @@
 part of 'package:open_route_service/src/open_route_service_base.dart';
 
 extension ORServiceIsochrones on OpenRouteService {
-  String get _isochronesEndpointURL => '$_baseUrl/v2/isochrones';
+  String get _isochronesEndpointURL =>
+      _endpoint('v2/isochrones', hostedPath: 'openrouteservice/v2/isochrones');
 
   /// Obtain Isochrone (areas of reachability) Data for the [locations] given
   /// as a [List] of [ORSCoordinate].
@@ -16,7 +17,7 @@ extension ORServiceIsochrones on OpenRouteService {
   /// 'reachfactor', 'total_pop'.
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
-  /// https://openrouteservice.org/dev/#/api-docs/v2/isochrones/{profile}/post
+  /// https://playground.heigit.org/#/api-docs/openrouteservice/v2/isochrones/%7Bprofile%7D/post
   Future<GeoJsonFeatureCollection> isochronesPost({
     required List<ORSCoordinate> locations,
     required List<int> range,

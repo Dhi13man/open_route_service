@@ -1,8 +1,8 @@
 part of 'package:open_route_service/src/open_route_service_base.dart';
 
 extension ORSDirections on OpenRouteService {
-  /// The endpoint of the openrouteservice Directions API.
-  String get _directionsEndpointURL => '$_baseUrl/v2/directions';
+  String get _directionsEndpointURL =>
+      _endpoint('v2/directions', hostedPath: 'openrouteservice/v2/directions');
 
   /// Fetches the Direction Route information for the route between
   /// [startCoordinate] and [endCoordinate] from the openrouteservice API,
@@ -12,7 +12,7 @@ extension ORSDirections on OpenRouteService {
   /// use [ORSDirections.directionsRouteCoordsGet].
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
-  /// https://openrouteservice.org/dev/#/api-docs/v2/directions/{profile}/get
+  /// https://playground.heigit.org/#/api-docs/openrouteservice/v2/directions/%7Bprofile%7D/get
   Future<GeoJsonFeatureCollection> directionsRouteGeoJsonGet({
     required ORSCoordinate startCoordinate,
     required ORSCoordinate endCoordinate,
@@ -45,7 +45,7 @@ extension ORSDirections on OpenRouteService {
   /// data, use [ORSDirections.directionsRouteGeoJsonGet].
   ///
   /// Information about the endpoint and all the parameters can be found at:
-  /// https://openrouteservice.org/dev/#/api-docs/v2/directions/{profile}/get
+  /// https://playground.heigit.org/#/api-docs/openrouteservice/v2/directions/%7Bprofile%7D/get
   Future<List<ORSCoordinate>> directionsRouteCoordsGet({
     required ORSCoordinate startCoordinate,
     required ORSCoordinate endCoordinate,
@@ -69,7 +69,7 @@ extension ORSDirections on OpenRouteService {
   /// use [ORSDirections.directionsMultiRouteCoordsPost].
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
-  /// https://openrouteservice.org/dev/#/api-docs/v2/directions/{profile}/geojson/post
+  /// https://playground.heigit.org/#/api-docs/openrouteservice/v2/directions/%7Bprofile%7D/geojson/post
   Future<GeoJsonFeatureCollection> directionsMultiRouteGeoJsonPost({
     required List<ORSCoordinate> coordinates,
     Object? alternativeRoutes,
@@ -145,7 +145,7 @@ extension ORSDirections on OpenRouteService {
   /// data, use [ORSDirections.directionsRouteGeoJsonGet].
   ///
   /// Information about the endpoint and all the parameters can be found at:
-  /// https://openrouteservice.org/dev/#/api-docs/v2/directions/{profile}/geojson/post
+  /// https://playground.heigit.org/#/api-docs/openrouteservice/v2/directions/%7Bprofile%7D/geojson/post
   Future<List<ORSCoordinate>> directionsMultiRouteCoordsPost({
     required List<ORSCoordinate> coordinates,
     Object? alternativeRoutes,
@@ -210,7 +210,7 @@ extension ORSDirections on OpenRouteService {
   /// use [ORSDirections.directionsMultiRouteCoordsPost].
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
-  /// https://openrouteservice.org/dev/#/api-docs/v2/directions/{profile}/post
+  /// https://playground.heigit.org/#/api-docs/openrouteservice/v2/directions/%7Bprofile%7D/post
   Future<List<DirectionRouteData>> directionsMultiRouteDataPost({
     required List<ORSCoordinate> coordinates,
     Object? alternativeRoutes,
