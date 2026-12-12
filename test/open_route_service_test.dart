@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
@@ -27,13 +26,11 @@ Future<void> main() async {
     apiKey = Platform.environment['ORS_API_KEY']!;
   }
   // Dummy Coordinates
-  const ORSCoordinate dirStartCoordinate =
+  const ORSCoordinate elevationCoordinate =
       ORSCoordinate(latitude: 37.4220698, longitude: -122.0862784);
-  const ORSCoordinate dirEndCoordinate =
-      ORSCoordinate(latitude: 37.4111466, longitude: -122.0792365);
-  const ORSCoordinate isochroneStartCoordinate =
+  const ORSCoordinate heidelbergStartCoordinate =
       ORSCoordinate(latitude: 49.41461, longitude: 8.681495);
-  const ORSCoordinate isochroneEndCoordinate =
+  const ORSCoordinate heidelbergEndCoordinate =
       ORSCoordinate(latitude: 49.41943, longitude: 8.686507);
 
   // Dummy Optimization Jobs and Vehicles
@@ -57,14 +54,14 @@ Future<void> main() async {
     'Directions API tests:',
     () => directionsTests(
       service: service,
-      startCoordinate: dirStartCoordinate,
-      endCoordinate: dirEndCoordinate,
+      startCoordinate: heidelbergStartCoordinate,
+      endCoordinate: heidelbergEndCoordinate,
     ),
   );
 
   group(
     'Elevation API tests:',
-    () => elevationTests(service: service, coordinate: dirStartCoordinate),
+    () => elevationTests(service: service, coordinate: elevationCoordinate),
   );
 
   group(
@@ -72,8 +69,8 @@ Future<void> main() async {
     () => isochronesTests(
       service: service,
       coordinates: <ORSCoordinate>[
-        isochroneStartCoordinate,
-        isochroneEndCoordinate,
+        heidelbergStartCoordinate,
+        heidelbergEndCoordinate,
       ],
     ),
   );
@@ -82,7 +79,10 @@ Future<void> main() async {
     'Matrix API tests:',
     () => matrixTests(
       service: service,
-      locations: <ORSCoordinate>[dirStartCoordinate, dirEndCoordinate],
+      locations: <ORSCoordinate>[
+        heidelbergStartCoordinate,
+        heidelbergEndCoordinate
+      ],
     ),
   );
 
@@ -90,8 +90,8 @@ Future<void> main() async {
     'POIs API tests:',
     () => poisTests(
       service: service,
-      boundingBoxStart: isochroneStartCoordinate,
-      boundingBoxEnd: isochroneEndCoordinate,
+      boundingBoxStart: heidelbergStartCoordinate,
+      boundingBoxEnd: heidelbergEndCoordinate,
     ),
   );
 
@@ -127,19 +127,6 @@ class _LiveClient extends http.BaseClient {
     final http.StreamedResponse response = await _client.send(request);
     printOnFailure(
         '${request.method} ${request.url.path}: HTTP ${response.statusCode}');
-    if (response.statusCode >= 400 &&
-        request.url.path.endsWith('/wheelchair')) {
-      final String body = await response.stream.bytesToString();
-      final Object? data = jsonDecode(body);
-      if (data case {'error': {'code': int code, 'message': String message}}) {
-        final String safe = message
-            .replaceAll(Platform.environment['ORS_API_KEY']!, '[redacted]')
-            .replaceAll(RegExp(r'[a-zA-Z0-9_+=-]{20,}'), '[redacted]');
-        printOnFailure('Wheelchair error $code: $safe');
-      }
-      return http.StreamedResponse(
-          Stream<List<int>>.value(utf8.encode(body)), response.statusCode);
-    }
     return response;
   }
 
