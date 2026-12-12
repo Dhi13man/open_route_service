@@ -10,7 +10,7 @@ A Dart and Flutter client for openrouteservice directions, isochrones, matrices,
 
 The package provides typed request and response models around the [openrouteservice API](https://openrouteservice.org) for Dart and Flutter projects.
 
-[Contribute to openrouteservice API by donating](https://openrouteservice.org/donations/) to help keep the service free and accessible to everyone. For more information about the API, view the [openrouteservice API documentation](https://openrouteservice.org/dev/#/api-docs).
+[Contribute to openrouteservice API by donating](https://openrouteservice.org/donations/) to help keep the service free and accessible to everyone. For more information about the API, view the [openrouteservice API documentation](https://playground.heigit.org/#/api-docs).
 
 ## Contents
 
@@ -34,7 +34,7 @@ The goal is to develop an all-encompassing package that can encapsulate everythi
 
 With all of their internal Optimizations, this includes:
 
-1. **[Directions](https://openrouteservice.org/dev/#/api-docs/v2/directions/):**
+1. **[Directions](https://playground.heigit.org/#/api-docs/openrouteservice/v2/directions/%7Bprofile%7D/get):**
    Route Generation between any two or more coordinates for any mode of transportation. For example, from a starting point to a destination on `'foot-walking'`.
 
    E.g. `ORSDirections.directionsRouteCoordsGet` gives a `List` of `ORSCoordinate` which can then be easily used to draw a Polyline route on a map in a Flutter Application or anything else you can think of.
@@ -45,7 +45,7 @@ With all of their internal Optimizations, this includes:
 
     [route_img]: https://raw.githubusercontent.com/Dhi13man/open_route_service/main/screenshots/directions_map.png
 
-2. **[Elevation](https://openrouteservice.org/dev/#/api-docs/elevation/):**
+2. **[Elevation](https://playground.heigit.org/#/api-docs/openelevationservice/v0/point/get):**
    Get the elevation of a coordinate, or a list of coordinates. Fetches the `ElevationData` by taking a 2D `ORSCoordinate` or planar line geometry, and enriching it with elevation from a variety of datasets.
 
    | Elevation Response Received                 |
@@ -54,7 +54,7 @@ With all of their internal Optimizations, this includes:
 
     [elevation_img]: https://raw.githubusercontent.com/Dhi13man/open_route_service/main/screenshots/elevation_response.png
 
-3. **[Isochrones](https://openrouteservice.org/dev/#/api-docs/v2/isochrones/):**
+3. **[Isochrones](https://playground.heigit.org/#/api-docs/openrouteservice/v2/isochrones/%7Bprofile%7D/post):**
    Obtain Isochrone (areas of reachability) Data for the locations given. The isochrone is a polygon that encloses a given point and is bounded by a given time.
 
    The isochrone data can be used to draw them on a map in a Flutter Application, or anything else you can think of.
@@ -65,10 +65,10 @@ With all of their internal Optimizations, this includes:
 
     [isochrone_img]: https://raw.githubusercontent.com/Dhi13man/open_route_service/main/screenshots/isochrone_map.png
 
-4. **[Time-Distance Matrix](https://openrouteservice.org/dev/#/api-docs/matrix):**
+4. **[Time-Distance Matrix](https://playground.heigit.org/#/api-docs/openrouteservice/v2/matrix/%7Bprofile%7D/post):**
    Obtain one-to-many, many-to-one and many-to-many matrices for time and distance. Returns duration or distance matrix for multiple source and destination points.
 
-5. **[Pelias Geocoding](https://openrouteservice.org/dev/#/api-docs/geocode):**
+5. **[Pelias Geocoding](https://playground.heigit.org/#/api-docs/pelias/v1/autocomplete/get):**
    Resolve input coordinates to addresses and vice versa. Provides functionality for geocoding autocomplete queries, search queries, and reverse geocoding.
 
    |  Reverse Geocoding Information used on Map  |
@@ -77,7 +77,7 @@ With all of their internal Optimizations, this includes:
 
     [reverse_geo_img]: https://raw.githubusercontent.com/Dhi13man/open_route_service/main/screenshots/reverse_geocoding_map.png
 
-6. **[POIs](https://openrouteservice.org/dev/#/api-docs/pois):**
+6. **[POIs](https://playground.heigit.org/#/api-docs/openpoiservice/v0/pois/post):**
    Obtains information about the Points of Interest (POIs) in the area surrounding a geometry which can either be a bounding box, polygon or buffered linestring, or point.
 
    The Points of Interest can be marked on a map in a Flutter Application, or their properties and information visualized in various ways, or anything else you can think of.
@@ -88,7 +88,7 @@ With all of their internal Optimizations, this includes:
 
     [pois_img]: https://raw.githubusercontent.com/Dhi13man/open_route_service/main/screenshots/pois_map.png
 
-7. **[Routing Optimizations](https://openrouteservice.org/dev/#/api-docs/optimization):**
+7. **[Routing Optimizations](https://playground.heigit.org/#/api-docs/vroom/v0/post):**
    The optimization endpoint solves Vehicle Routing Problems and can be used to schedule multiple vehicles and jobs, respecting time windows, capacities and required skills.
 
    This service is based on the excellent [Vroom](https://github.com/VROOM-Project/vroom) project. Please also consult [its API documentation](https://github.com/VROOM-Project/vroom/blob/master/docs/API.md).
@@ -131,7 +131,7 @@ After adding the package, AI coding agents can load its usage skill with
 
 ### Example Usage
 
-To use the package with the [Directions API](https://openrouteservice.org/dev/#/api-docs/v2/directions) to generate and draw a Route on a map in a Flutter application:
+To use the package with the [Directions API](https://playground.heigit.org/#/api-docs/openrouteservice/v2/directions/%7Bprofile%7D/get) to generate and draw a Route on a map in a Flutter application:
 
 ```dart
 import 'package:open_route_service/open_route_service.dart';
@@ -192,7 +192,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and test req
 
 - Please [contribute to openrouteservice API by donating](https://openrouteservice.org/donations/) to help keep the service free and accessible to everyone.
 
-- Go through the full documentation here: [openrouteservice API Documentation](https://openrouteservice.org/dev/#/api-docs/v2/directions).
+- Go through the full documentation here: [openrouteservice API Documentation](https://playground.heigit.org/#/api-docs/openrouteservice/v2/directions/%7Bprofile%7D/get).
 
 - Reach out to me directly @dhi13man on [Twitter](https://twitter.com/dhi13man) or [GitHub](https://www.github.com/dhi13man) if you have any general questions or suggestions.
 

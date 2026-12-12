@@ -1,8 +1,8 @@
 part of 'package:open_route_service/src/open_route_service_base.dart';
 
 extension ORSGeocode on OpenRouteService {
-  /// The endpoint of the openrouteservice Geocode API.
-  String get _geocodeEndpointURL => '$_baseUrl/geocode';
+  String get _geocodeEndpointURL =>
+      _endpoint('geocode', hostedPath: 'pelias/v1');
 
   /// Available Sources for Geocoding
   Set<String> get geocodeSourcesAvailable =>
@@ -36,7 +36,7 @@ extension ORSGeocode on OpenRouteService {
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
   ///
-  /// https://openrouteservice.org/dev/#/api-docs/geocode/autocomplete/get
+  /// https://playground.heigit.org/#/api-docs/pelias/v1/autocomplete/get
   ///
   /// https://github.com/pelias/documentation/blob/master/autocomplete.md
   Future<GeoJsonFeatureCollection> geocodeAutoCompleteGet({
@@ -106,7 +106,7 @@ extension ORSGeocode on OpenRouteService {
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
   ///
-  /// https://openrouteservice.org/dev/#/api-docs/geocode/search/get
+  /// https://playground.heigit.org/#/api-docs/pelias/v1/search/get
   ///
   /// https://github.com/pelias/documentation/blob/master/search.md#search-the-world
   Future<GeoJsonFeatureCollection> geocodeSearchGet({
@@ -197,7 +197,7 @@ extension ORSGeocode on OpenRouteService {
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
   ///
-  /// https://openrouteservice.org/dev/#/api-docs/geocode/search/structured/get
+  /// https://playground.heigit.org/#/api-docs/pelias/v1/search/structured/get
   ///
   /// https://github.com/pelias/documentation/blob/master/structured-geocoding.md#structured-geocoding
   Future<GeoJsonFeatureCollection> geocodeSearchStructuredGet({
@@ -319,7 +319,7 @@ extension ORSGeocode on OpenRouteService {
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
   ///
-  /// https://openrouteservice.org/dev/#/api-docs/geocode/reverse/get
+  /// https://playground.heigit.org/#/api-docs/pelias/v1/reverse/get
   ///
   /// https://github.com/pelias/documentation/blob/master/reverse.md#reverse-geocoding
   Future<GeoJsonFeatureCollection> geocodeReverseGet({

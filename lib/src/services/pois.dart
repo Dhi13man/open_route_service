@@ -1,8 +1,8 @@
 part of 'package:open_route_service/src/open_route_service_base.dart';
 
 extension ORSPois on OpenRouteService {
-  /// The endpoint of the openrouteservice Directions API.
-  String get _poisEndpointURL => '$_baseUrl/pois';
+  String get _poisEndpointURL =>
+      _endpoint('pois', hostedPath: 'openpoiservice/v0/pois');
 
   /// Fetches the information about the Points of Interest (POI) in the area
   /// surrounding a geometry which can either be a bounding box, polygon
@@ -18,7 +18,7 @@ extension ORSPois on OpenRouteService {
   /// to the query.
   ///
   /// Information about the endpoint, parameters, response etc. can be found at:
-  /// https://openrouteservice.org/dev/#/api-docs/pois/post
+  /// https://playground.heigit.org/#/api-docs/openpoiservice/v0/pois/post
   Future<PoisData> poisDataPost({
     required String request,
     Object? geometry,

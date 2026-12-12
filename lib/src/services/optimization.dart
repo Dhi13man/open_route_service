@@ -1,8 +1,8 @@
 part of 'package:open_route_service/src/open_route_service_base.dart';
 
 extension ORSOptimization on OpenRouteService {
-  /// The endpoint of the openrouteservice Elevation API.
-  String get _optimizationEndpointURL => '$_baseUrl/optimization';
+  String get _optimizationEndpointURL =>
+      _endpoint('optimization', hostedPath: 'vroom/v0');
 
   /// Get the Optimization Data from openrouteservice for Vehicle routing
   /// problem scheduling, for the input [jobs], [vehicles] and optionally
@@ -11,7 +11,7 @@ extension ORSOptimization on OpenRouteService {
   /// The optimization endpoint solves Vehicle Routing Problems and can be used
   /// to schedule multiple vehicles and jobs, respecting time windows,
   /// capacities and required skills.
-  /// https://openrouteservice.org/dev/#/api-docs/optimization/post
+  /// https://playground.heigit.org/#/api-docs/vroom/v0/post
   ///
   /// This service is based on the excellent Vroom project. Please also consult
   /// its API documentation.
