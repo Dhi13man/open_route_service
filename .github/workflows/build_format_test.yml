@@ -27,7 +27,7 @@ jobs:
       # Pin the SDK that was green with setup-dart 1.8.0. setup-dart 1.8.1
       # otherwise installs latest stable, which fails dart analyze --fatal-infos.
       # https://github.com/dart-lang/setup-dart/blob/main/README.md
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
         with:
           sdk: 3.12.2
 
