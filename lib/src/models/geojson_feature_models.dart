@@ -1,4 +1,5 @@
 import 'package:open_route_service/src/models/coordinate_model.dart';
+import 'package:open_route_service/src/models/metadata_model.dart';
 
 /// Data that represents GeoJSON feature collection for Isochrone or Direction
 /// Data models in their respective endpoints.
@@ -15,7 +16,11 @@ import 'package:open_route_service/src/models/coordinate_model.dart';
 ///
 /// https://openrouteservice.org/dev/#/api-docs/v2/isochrones/{profile}/post
 class GeoJsonFeatureCollection {
-  const GeoJsonFeatureCollection({required this.bbox, required this.features});
+  const GeoJsonFeatureCollection({
+    required this.bbox,
+    required this.features,
+    this.metadata,
+  });
 
   /// Generate a [GeoJsonFeatureCollection] from a received [Map] having keys
   /// 'bbox' and 'features'.
@@ -38,6 +43,9 @@ class GeoJsonFeatureCollection {
               (dynamic e) => GeoJsonFeature.fromJson(e as Map<String, dynamic>),
             )
             .toList(),
+        metadata: json['metadata'] == null
+            ? null
+            : ORSMetadata.fromJson(json['metadata'] as Map<String, dynamic>),
       );
 
   /// The bounding box of the requested feature collection's area.
@@ -46,6 +54,9 @@ class GeoJsonFeatureCollection {
 
   /// The list of features of the requested feature collection.
   final List<GeoJsonFeature> features;
+
+  /// Request and service information. Sent by Directions and Isochrones.
+  final ORSMetadata? metadata;
 
   /// Converts the [GeoJsonFeatureCollection] to a [Map] with keys 'type',
   /// 'bbox' and 'features'.
@@ -66,6 +77,7 @@ class GeoJsonFeatureCollection {
               (GeoJsonFeature feature) => feature.toJson(),
             )
             .toList(),
+        if (metadata != null) 'metadata': metadata!.toJson(),
       };
 
   @override

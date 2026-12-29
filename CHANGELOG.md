@@ -1,5 +1,11 @@
 # Releases
 
+## Unreleased
+
+- Keep the `metadata` of Directions, Isochrones and Matrix responses, typed as
+  `ORSMetadata`, on `GeoJsonFeatureCollection`, `DirectionRouteData` and
+  `TimeDistanceMatrix`.
+
 ## [1.2.10] - 12th December, 2026
 
 - Restore all seven API families using HeiGIT's hosted endpoints. Custom proxy
