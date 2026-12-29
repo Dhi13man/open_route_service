@@ -14,10 +14,12 @@ class DirectionRouteData {
     required this.bbox,
     required this.geometry,
     required this.wayPoints,
+    this.metadata,
   });
 
   /// Generates a [DirectionRouteData] from a received [Map] having the keys
-  /// 'summary', 'segments', 'bbox', 'geometry', and 'way_points'.
+  /// 'summary', 'segments', 'bbox', 'geometry', 'way_points' and optionally
+  /// 'metadata'.
   factory DirectionRouteData.fromJson(Map<String, dynamic> json) =>
       DirectionRouteData(
         summary: DirectionRouteSummary.fromJson(json['summary']),
@@ -34,6 +36,9 @@ class DirectionRouteData {
         wayPoints: (json['way_points'] as List<dynamic>)
             .map<double>((dynamic e) => (e as num).toDouble())
             .toList(),
+        metadata: json['metadata'] == null
+            ? null
+            : ORSMetadata.fromJson(json['metadata'] as Map<String, dynamic>),
       );
 
   /// The summary of the route.
@@ -50,6 +55,10 @@ class DirectionRouteData {
 
   /// The list of waypoints marking the route.
   final List<double> wayPoints;
+
+  /// Request and service information. The API sends it once per response, so
+  /// every route of one response has the same value.
+  final ORSMetadata? metadata;
 
   /// Converts the [DirectionRouteData] to a [Map] with keys 'summary',
   /// 'segments', 'bbox', 'geometry', and 'way_points'.
@@ -71,6 +80,7 @@ class DirectionRouteData {
         ],
         'geometry': geometry,
         'way_points': wayPoints,
+        if (metadata != null) 'metadata': metadata!.toJson(),
       };
 
   @override

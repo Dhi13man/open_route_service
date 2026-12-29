@@ -277,7 +277,12 @@ extension ORSDirections on OpenRouteService {
         await _openRouteServicePost(uri: uri, data: queryParameters);
     return (data['routes'] as List<dynamic>)
         .map<DirectionRouteData>(
-          (dynamic route) => DirectionRouteData.fromJson(route),
+          (dynamic route) => DirectionRouteData.fromJson(
+            <String, dynamic>{
+              ...route as Map<String, dynamic>,
+              'metadata': data['metadata'],
+            },
+          ),
         )
         .toList();
   }

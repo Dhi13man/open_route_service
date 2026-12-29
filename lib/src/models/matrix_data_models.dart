@@ -13,6 +13,7 @@ class TimeDistanceMatrix {
     required this.distances,
     required this.destinations,
     required this.sources,
+    this.metadata,
   });
 
   /// Generate a [TimeDistanceMatrix] of travel times between the sources and
@@ -44,6 +45,9 @@ class TimeDistanceMatrix {
             .map<TimeDistanceMatrixLocation>(
                 (dynamic source) => TimeDistanceMatrixLocation.fromJson(source))
             .toList(),
+        metadata: json['metadata'] == null
+            ? null
+            : ORSMetadata.fromJson(json['metadata'] as Map<String, dynamic>),
       );
 
   /// The travel times of the Matrix Routes
@@ -58,6 +62,9 @@ class TimeDistanceMatrix {
   /// The source values of the Matrix.
   final List<TimeDistanceMatrixLocation> sources;
 
+  /// Request and service information.
+  final ORSMetadata? metadata;
+
   /// Converts the [TimeDistanceMatrix] to a [Map] having [String] keys
   /// 'distances', 'durations', 'destinations', and 'sources'.
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -71,6 +78,7 @@ class TimeDistanceMatrix {
             .map<Map<String, dynamic>>(
                 (TimeDistanceMatrixLocation e) => e.toJson())
             .toList(),
+        if (metadata != null) 'metadata': metadata!.toJson(),
       };
 
   @override
